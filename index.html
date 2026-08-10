@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ta">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A live Pancha Pakshi Shastra bird and time-slot reference." />
+    <meta name="theme-color" content="#152a43" />
+    <title>பஞ்சபக்ஷி — Pancha Pakshi Shastra</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-mark" aria-hidden="true">ப</div>
+        <div>
+          <p class="eyebrow">PANCHA PAKSHI · LIVE REFERENCE</p>
+          <h1>பஞ்சபக்ஷி <span>சாஸ்திரம்</span></h1>
+          <p class="subtitle">Choose a bird to see its time-slot mirror, current activity, and reference details.</p>
+        </div>
+        <div class="header-clock" aria-live="polite">
+          <span class="live-dot"></span>
+          <span id="header-time">--:--</span>
+          <small>local time</small>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro-row" aria-labelledby="page-title">
+        <div>
+          <p class="section-kicker">A calm way to read the mirror</p>
+          <h2 id="page-title">What is your bird doing now?</h2>
+        </div>
+        <p class="intro-copy">Select the half and the pakshi. The current card follows your device clock using the guide’s fixed 06:00–18:00 day and night boundaries.</p>
+      </section>
+
+      <section class="control-panel panel" aria-label="Bird and paksha selection">
+        <div class="control-block">
+          <div class="control-label-row">
+            <span class="control-label">பக்ஷம் <span>Paksha</span></span>
+            <span class="source-pill">From PDF source</span>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Select paksha">
+            <button class="segmented-option is-active" data-paksha="poorva" type="button">
+              <span>பூர்வ பக்ஷம்</span><small>Bright half</small>
+            </button>
+            <button class="segmented-option" data-paksha="amara" type="button">
+              <span>அமர பக்ஷம்</span><small>Dark half</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block bird-picker-block">
+          <div class="control-label-row">
+            <span class="control-label">பக்ஷி <span>Bird</span></span>
+            <span class="selection-caption" id="selection-caption">வல்லூறு · Vulture</span>
+          </div>
+          <div class="bird-picker" id="bird-picker" role="group" aria-label="Select bird"></div>
+        </div>
+      </section>
+
+      <section class="now-layout" aria-label="Current time information">
+        <article class="now-card panel">
+          <div class="now-card-top">
+            <span class="status-label"><span class="pulse"></span>Live now</span>
+            <span class="phase-chip" id="phase-chip">பகல் · Day</span>
+          </div>
+          <div class="now-bird-line">
+            <span class="now-bird-emoji" id="now-bird-emoji" aria-hidden="true">🦅</span>
+            <div>
+              <p class="now-bird-tamil" id="now-bird-tamil">வல்லூறு</p>
+              <p class="now-bird-english" id="now-bird-english">Vulture</p>
+            </div>
+          </div>
+          <div class="current-activity">
+            <p class="mini-label">Current activity · இப்போதைய தொழில்</p>
+            <h3 id="current-activity-tamil">—</h3>
+            <p id="current-activity-english">—</p>
+          </div>
+          <div class="now-footer">
+            <div>
+              <span class="mini-label">Current slot</span>
+              <strong id="current-slot">—</strong>
+            </div>
+            <div class="countdown-block">
+              <span class="mini-label">Ends in</span>
+              <strong id="current-countdown">—</strong>
+            </div>
+          </div>
+        </article>
+
+        <div class="status-stack">
+          <article class="stat-card panel">
+            <span class="stat-icon" aria-hidden="true">◷</span>
+            <div>
+              <span class="mini-label">Today · இன்று</span>
+              <strong id="today-label">—</strong>
+              <small id="today-date">—</small>
+            </div>
+          </article>
+          <article class="stat-card panel">
+            <span class="stat-icon" aria-hidden="true">✦</span>
+            <div>
+              <span class="mini-label">Ruling bird · அதிகார பக்ஷி</span>
+              <strong id="ruling-bird-label">—</strong>
+              <small id="ruling-bird-note">—</small>
+            </div>
+          </article>
+          <article class="stat-card panel note-card">
+            <span class="stat-icon" aria-hidden="true">i</span>
+            <div>
+              <span class="mini-label">Schedule basis</span>
+              <strong>06:00 → 18:00</strong>
+              <small>Fixed day / night split from the source guide</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel schedule-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">The mirror table</p>
+              <h2>ஜாமத் தொழில் அட்டவணை <span>Time-slot table</span></h2>
+            </div>
+            <div class="table-context" id="table-context">—</div>
+          </div>
+          <p class="panel-description">Each band is 2 hours 24 minutes. The active cell is highlighted from the current local time.</p>
+          <div class="table-wrap">
+            <table class="schedule-table" id="schedule-table">
+              <thead>
+                <tr>
+                  <th scope="col">Phase</th>
+                  <th scope="col">6:00–8:24</th>
+                  <th scope="col">8:24–10:48</th>
+                  <th scope="col">10:48–1:12</th>
+                  <th scope="col">1:12–3:36</th>
+                  <th scope="col">3:36–6:00</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="legend">
+            <span><i class="legend-swatch active-swatch"></i> Current slot</span>
+            <span><i class="legend-swatch"></i> Reference slot</span>
+          </div>
+        </article>
+
+        <article class="panel profile-panel">
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="section-kicker">Selected pakshi</p>
+              <h2 id="profile-title">வல்லூறு <span>Vulture</span></h2>
+            </div>
+            <span class="profile-emoji" id="profile-emoji" aria-hidden="true">🦅</span>
+          </div>
+          <dl class="attribute-grid" id="attribute-grid"></dl>
+          <div class="relationship-grid">
+            <div class="relationship relationship-enemy">
+              <span class="mini-label">சத்துரு · Enemies</span>
+              <strong id="enemies">—</strong>
+            </div>
+            <div class="relationship relationship-friend">
+              <span class="mini-label">மித்துரு · Friends</span>
+              <strong id="friends">—</strong>
+            </div>
+          </div>
+          <div class="nakshatra-row">
+            <span class="mini-label">நக்ஷத்திரங்கள் · Nakshatras</span>
+            <p id="nakshatras">—</p>
+          </div>
+        </article>
+
+        <article class="panel micro-panel">
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="section-kicker">Reference rhythm</p>
+              <h2>சூக்குமத் தொழில் <span>Micro durations</span></h2>
+            </div>
+            <span class="unit-badge">MIN</span>
+          </div>
+          <p class="panel-description">The source lists these durations separately for day and night; they are shown here as reference.</p>
+          <div class="micro-tables" id="micro-tables"></div>
+        </article>
+      </section>
+
+      <section class="source-note panel">
+        <div class="source-note-icon" aria-hidden="true">✧</div>
+        <div>
+          <h2>Reading the live view</h2>
+          <p>This first version is a faithful digital reference for the supplied PDF. It uses the device’s current local weekday and clock to select the source table row and time band. The PDF does not specify a location, sunrise/sunset calculation, or a rule for anchoring the micro-duration sequence, so those are intentionally not inferred.</p>
+        </div>
+        <a href="data/pancha-pakshi.md">Read the extracted Markdown ↗</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>பஞ்சபக்ஷி சாஸ்திரம்</span>
+      <span>Static GitHub Pages-ready reference · Source: patchi_sastram.pdf</span>
+    </footer>
+
+    <noscript>
+      <div class="noscript-message">This live reference needs JavaScript enabled to select a bird and calculate the current time slot.</div>
+    </noscript>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

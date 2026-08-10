@@ -1,1 +1,30 @@
-Test
+# Pancha Pakshi Shastra
+
+A dependency-free single-page reference app for the supplied `patchi_sastram.pdf`.
+
+Open `index.html` through a static web server and select a paksha and bird. The app shows:
+
+- the selected bird’s full day/night time-slot table;
+- the current activity based on the device’s local weekday and clock;
+- the current day/night ruling bird;
+- general characteristics, relationships, nakshatras, and micro-duration references.
+
+## Run locally
+
+```sh
+python3 -m http.server 8080
+```
+
+Then open <http://localhost:8080>.
+
+The app is intentionally static and can be published directly with GitHub Pages.
+
+## Data and source conversion
+
+- [`data/pancha-pakshi.json`](data/pancha-pakshi.json) is the complete structured extraction used by the app.
+- [`data/pancha-pakshi.md`](data/pancha-pakshi.md) is the human-readable Markdown conversion.
+- [`patchi_sastram.pdf`](patchi_sastram.pdf) is the supplied source document.
+
+## Current-time assumption
+
+The PDF uses fixed 06:00–18:00 day and 18:00–06:00 night boundaries. This version follows those printed boundaries and does not calculate sunrise/sunset from a location because the source does not provide a location or that rule. The PDF also does not define how to anchor its micro-duration sequence, so the app displays those durations as reference rather than deriving a second live activity.
