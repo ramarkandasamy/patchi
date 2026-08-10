@@ -262,6 +262,71 @@ h1 span {
   font-size: 10px;
 }
 
+.auto-paksha-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 11px;
+  background: #f7f3e8;
+  border: 1px solid #eee2c7;
+  border-radius: 13px;
+}
+
+.moon-symbol {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #a37b32;
+  background: #fffaf0;
+  border-radius: 50%;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.auto-paksha-name {
+  min-width: 0;
+}
+
+.auto-paksha-name strong,
+.auto-paksha-name small {
+  display: block;
+}
+
+.auto-paksha-name strong {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.auto-paksha-name small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.auto-pill {
+  margin-left: auto;
+  padding: 4px 7px;
+  color: #8f6e35;
+  background: #fffaf0;
+  border: 1px solid #eedfbd;
+  border-radius: 99px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.auto-paksha-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
 .source-pill {
   padding: 4px 8px;
   color: var(--teal);

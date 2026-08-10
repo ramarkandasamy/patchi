@@ -3,8 +3,7 @@
 const DATA_URL = "data/pancha-pakshi.json";
 
 const state = {
-  paksha: "poorva",
-  bird: "vulture",
+  bird: "owl",
   now: new Date()
 };
 
@@ -41,6 +40,34 @@ function minutesOfDay(date) {
   return date.getHours() * 60 + date.getMinutes();
 }
 
+function positiveModulo(value, divisor) {
+  return ((value % divisor) + divisor) % divisor;
+}
+
+function lunarPakshaFor(date) {
+  // Mean synodic month calculation: suitable for a helpful UI default, not
+  // a replacement for a location-specific Panchang/tithi calculation.
+  const synodicMonth = 29.530588853;
+  const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14);
+  const lunarAge = positiveModulo((date.getTime() - knownNewMoon) / 86400000, synodicMonth);
+  const bright = lunarAge < synodicMonth / 2;
+  let phaseName;
+  if (lunarAge < 1.85 || lunarAge >= 28.53) phaseName = "New moon · அமாவாசை";
+  else if (lunarAge < 7.38) phaseName = "Waxing crescent";
+  else if (lunarAge < 9.23) phaseName = "First quarter";
+  else if (lunarAge < 14.77) phaseName = "Waxing gibbous";
+  else if (lunarAge < 16.61) phaseName = "Full moon · பௌர்ணமி";
+  else if (lunarAge < 22.15) phaseName = "Waning gibbous";
+  else if (lunarAge < 23.99) phaseName = "Third quarter";
+  else phaseName = "Waning crescent";
+  return {
+    id: bright ? "poorva" : "amara",
+    bright,
+    age: lunarAge,
+    phaseName
+  };
+}
+
 function phaseFor(date) {
   const minutes = minutesOfDay(date);
   return minutes >= 360 && minutes < 1080 ? "day" : "night";
@@ -68,7 +95,7 @@ function actualBandLabel(phase, index) {
 }
 
 function selectedPaksha() {
-  return data.pakshas[state.paksha];
+  return data.pakshas[lunarPakshaFor(state.now).id];
 }
 
 function selectedBird() {
@@ -107,6 +134,7 @@ function renderBirdPicker() {
 }
 
 function renderCurrent(paksha, bird, birdBase, timing, group, date) {
+  const lunar = lunarPakshaFor(date);
   const activity = bird.schedule[group[0]][timing.phase][timing.index];
   const activityInfo = data.activities[activity];
   const weekday = data.weekdays[String(date.getDay())];
@@ -115,6 +143,10 @@ function renderCurrent(paksha, bird, birdBase, timing, group, date) {
   const selectedIsRuler = ruler && ruler[0] === state.bird;
 
   $("#header-time").textContent = formatClock(date);
+  $("#moon-symbol").textContent = lunar.bright ? "◐" : "◑";
+  $("#auto-paksha-tamil").textContent = lunar.bright ? "பூர்வ பக்ஷம்" : "அமர பக்ஷம்";
+  $("#auto-paksha-english").textContent = lunar.bright ? "Bright half" : "Dark half";
+  $("#auto-paksha-note").textContent = `${lunar.phaseName} · mean lunar age ${lunar.age.toFixed(1)} days`;
   $("#phase-chip").textContent = timing.phase === "day" ? "பகல் · Day" : "இரவு · Night";
   $("#now-bird-emoji").textContent = birdBase.emoji;
   $("#now-bird-tamil").textContent = birdBase.tamil;
@@ -193,27 +225,12 @@ function render() {
   const group = currentGroup(paksha, state.now);
 
   document.documentElement.dataset.phase = timing.phase;
-  document.querySelectorAll("[data-paksha]").forEach((button) => {
-    const active = button.dataset.paksha === state.paksha;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
 
   renderBirdPicker();
   renderCurrent(paksha, bird, birdBase, timing, group, state.now);
   renderSchedule(paksha, bird, timing);
   renderProfile(paksha, bird, birdBase);
   renderMicro(paksha);
-}
-
-function bindPakshaButtons() {
-  document.querySelectorAll("[data-paksha]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.paksha === state.paksha));
-    button.addEventListener("click", () => {
-      state.paksha = button.dataset.paksha;
-      render();
-    });
-  });
 }
 
 async function init() {
@@ -223,7 +240,6 @@ async function init() {
       throw new Error(`Could not load ${DATA_URL}: ${response.status}`);
     }
     data = await response.json();
-    bindPakshaButtons();
     render();
     window.setInterval(() => {
       state.now = new Date();
