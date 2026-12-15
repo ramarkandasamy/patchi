@@ -31,17 +31,22 @@
     <main class="page-shell">
       <section class="intro-row" aria-labelledby="page-title">
         <div>
-          <p class="section-kicker">A calm way to read the mirror</p>
-          <h2 id="page-title">What is your bird doing now?</h2>
+          <p class="section-kicker">PANCHA PAKSHI · QUICK REFERENCE</p>
+          <h2 id="page-title">Current activity</h2>
         </div>
-        <p class="intro-copy">Select the pakshi. The app determines the bright or dark half from the current lunar phase, then follows your device clock using the guide’s fixed 06:00–18:00 day and night boundaries.</p>
+        <p class="intro-copy">Choose a bird and paksha. The schedule follows your device’s local weekday and the source guide’s fixed 06:00–18:00 day boundary.</p>
       </section>
 
       <section class="control-panel panel" aria-label="Automatic paksha and bird selection">
         <div class="control-block">
           <div class="control-label-row">
             <span class="control-label">பக்ஷம் <span>Paksha</span></span>
-            <span class="source-pill">Automatic</span>
+            <span class="source-pill">Estimate or choose</span>
+          </div>
+          <div class="paksha-picker" role="group" aria-label="Select paksha">
+            <button class="paksha-option" data-paksha="auto" type="button" aria-pressed="true">Auto</button>
+            <button class="paksha-option" data-paksha="poorva" type="button" aria-pressed="false">பூர்வம்</button>
+            <button class="paksha-option" data-paksha="amara" type="button" aria-pressed="false">அமரம்</button>
           </div>
           <div class="auto-paksha-display">
             <span class="moon-symbol" id="moon-symbol" aria-hidden="true">◐</span>
@@ -49,7 +54,7 @@
               <strong id="auto-paksha-tamil">—</strong>
               <small id="auto-paksha-english">—</small>
             </div>
-            <span class="auto-pill">Based on today</span>
+            <span class="auto-pill" id="paksha-mode">Estimated</span>
           </div>
           <p class="auto-paksha-note" id="auto-paksha-note">—</p>
         </div>
@@ -126,11 +131,11 @@
           <div class="panel-heading">
             <div>
               <p class="section-kicker">The mirror table</p>
-              <h2>ஜாமத் தொழில் அட்டவணை <span>Time-slot table</span></h2>
+          <h2>ஜாமத் தொழில் அட்டவணை <span>Time slots</span></h2>
             </div>
             <div class="table-context" id="table-context">—</div>
           </div>
-          <p class="panel-description">Each band is 2 hours 24 minutes. The active cell is highlighted from the current local time.</p>
+          <p class="panel-description">ஒவ்வொரு பகுதியும் 2 மணி 24 நிமிடம். தற்போதைய நேரத்திற்கான பகுதி சிறப்பிக்கப்படும்.</p>
           <div class="table-wrap">
             <table class="schedule-table" id="schedule-table">
               <thead>
@@ -194,7 +199,7 @@
         <div class="source-note-icon" aria-hidden="true">✧</div>
         <div>
           <h2>Reading the live view</h2>
-          <p>This first version is a faithful digital reference for the supplied PDF. It uses an approximate mean lunar cycle to choose bright or dark half, then uses the device’s current local weekday and clock to select the source table row and time band. The PDF does not specify a location, sunrise/sunset calculation, or a rule for anchoring the micro-duration sequence, so those are intentionally not inferred.</p>
+          <p>தானியங்கி பக்ஷத் தேர்வு சராசரி சந்திரச் சுழற்சியை அடிப்படையாகக் கொண்ட மதிப்பீடு மட்டுமே; துல்லியமான திதிக் கணக்கீடு அல்ல. பகல்/இரவு நேரம் மூல ஆவணத்தின் 06:00/18:00 எல்லையைப் பின்பற்றுகிறது. இடத்திற்கேற்ப சூரிய உதயம்/மறைவு கணக்கீடு இதில் இல்லை.</p>
         </div>
         <a href="data/pancha-pakshi.md">Read the extracted Markdown ↗</a>
       </section>

@@ -3,7 +3,8 @@
 const DATA_URL = "data/pancha-pakshi.json";
 
 const state = {
-  bird: "owl",
+  bird: localStorage.getItem("patchi.bird") || "owl",
+  paksha: localStorage.getItem("patchi.paksha") || "auto",
   now: new Date()
 };
 
@@ -95,7 +96,8 @@ function actualBandLabel(phase, index) {
 }
 
 function selectedPaksha() {
-  return data.pakshas[lunarPakshaFor(state.now).id];
+  const id = state.paksha === "auto" ? lunarPakshaFor(state.now).id : state.paksha;
+  return data.pakshas[id];
 }
 
 function selectedBird() {
@@ -116,6 +118,21 @@ function currentRulingBird(paksha, phase, date) {
   return Object.entries(paksha.rulingBird[phase]).find(([, days]) => days.includes(weekdayTamil));
 }
 
+function renderPakshaControls(estimated) {
+  document.querySelectorAll("[data-paksha]").forEach((button) => {
+    const active = button.dataset.paksha === state.paksha;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const chosen = state.paksha === "auto" ? estimated : data.pakshas[state.paksha];
+  $("#auto-paksha-tamil").textContent = chosen.tamil;
+  $("#auto-paksha-english").textContent = `${chosen.halfEnglish} · ${state.paksha === "auto" ? "Estimate" : "Manual"}`;
+  $("#paksha-mode").textContent = state.paksha === "auto" ? "Estimated" : "Manual";
+  $("#auto-paksha-note").textContent = state.paksha === "auto"
+    ? `${estimated.phaseName} · estimated lunar age ${estimated.age.toFixed(1)} days`
+    : `Manual selection · automatic estimate: ${estimated.tamil}`;
+}
+
 function renderBirdPicker() {
   const picker = $("#bird-picker");
   picker.innerHTML = Object.entries(data.birds).map(([id, bird]) => `
@@ -128,6 +145,7 @@ function renderBirdPicker() {
   picker.querySelectorAll("[data-bird]").forEach((button) => {
     button.addEventListener("click", () => {
       state.bird = button.dataset.bird;
+      localStorage.setItem("patchi.bird", state.bird);
       render();
     });
   });
@@ -143,10 +161,8 @@ function renderCurrent(paksha, bird, birdBase, timing, group, date) {
   const selectedIsRuler = ruler && ruler[0] === state.bird;
 
   $("#header-time").textContent = formatClock(date);
-  $("#moon-symbol").textContent = lunar.bright ? "◐" : "◑";
-  $("#auto-paksha-tamil").textContent = lunar.bright ? "பூர்வ பக்ஷம்" : "அமர பக்ஷம்";
-  $("#auto-paksha-english").textContent = lunar.bright ? "Bright half" : "Dark half";
-  $("#auto-paksha-note").textContent = `${lunar.phaseName} · mean lunar age ${lunar.age.toFixed(1)} days`;
+  $("#moon-symbol").textContent = (state.paksha === "auto" ? lunar.bright : state.paksha === "poorva") ? "◐" : "◑";
+  renderPakshaControls(lunar);
   $("#phase-chip").textContent = timing.phase === "day" ? "பகல் · Day" : "இரவு · Night";
   $("#now-bird-emoji").textContent = birdBase.emoji;
   $("#now-bird-tamil").textContent = birdBase.tamil;
@@ -240,6 +256,15 @@ async function init() {
       throw new Error(`Could not load ${DATA_URL}: ${response.status}`);
     }
     data = await response.json();
+    if (!data.birds[state.bird]) state.bird = "owl";
+    if (!["auto", "poorva", "amara"].includes(state.paksha)) state.paksha = "auto";
+    document.querySelectorAll("[data-paksha]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.paksha = button.dataset.paksha;
+        localStorage.setItem("patchi.paksha", state.paksha);
+        render();
+      });
+    });
     render();
     window.setInterval(() => {
       state.now = new Date();
